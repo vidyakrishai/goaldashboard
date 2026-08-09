@@ -17,6 +17,7 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 background:radial-gradient(ellipse at 8% 5%,rgba(79,140,255,.05) 0%,transparent 50%),
 radial-gradient(ellipse at 92% 90%,rgba(167,139,250,.03) 0%,transparent 45%)}
 
+/* ── Header ── */
 .hd{position:sticky;top:0;z-index:100;padding:14px 28px;display:flex;align-items:center;
 justify-content:space-between;border-bottom:1px solid var(--bd);
 background:rgba(8,10,16,.92);backdrop-filter:blur(28px)}
@@ -35,20 +36,32 @@ background:linear-gradient(135deg,var(--ac),var(--cy));box-shadow:0 0 14px rgba(
 .btn-p{background:var(--ac);color:#fff}.btn-p:hover{background:#3a7aee;transform:translateY(-1px)}
 .btn-g{background:var(--gn);color:#080a10}.btn-g:hover{background:#2cc48a}
 .btn-o{background:transparent;color:var(--tm);border:1px solid var(--bd)}.btn-o:hover{color:var(--tx);border-color:var(--td)}
+.btn-rd{background:var(--rd);color:#fff}.btn-rd:hover{background:#e55a5a}
 .btn-sm{padding:5px 11px;font-size:10.5px;border-radius:6px}
 
+/* ── Employee Switcher ── */
+.ebar{padding:10px 28px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--bd);
+background:rgba(15,18,25,.9);overflow-x:auto;position:sticky;top:58px;z-index:99}
+.ebar.off{display:none}
+.ebar .lbl{font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--td);font-weight:500;flex-shrink:0}
+.ebtn{padding:6px 14px;border-radius:20px;border:1px solid var(--bd);background:transparent;
+color:var(--tm);font-family:inherit;font-size:11px;font-weight:500;cursor:pointer;
+transition:all .2s;white-space:nowrap;flex-shrink:0;display:flex;align-items:center;gap:6px}
+.ebtn:hover{border-color:var(--ac);color:var(--tx)}
+.ebtn.on{background:var(--ac-d);color:var(--ac);border-color:rgba(79,140,255,.3)}
+.ebtn .cnt{background:var(--s3);padding:1px 6px;border-radius:10px;font-size:9.5px;font-family:'DM Mono',monospace}
+.ebtn.on .cnt{background:rgba(79,140,255,.2)}
+
+/* ── Import ── */
 .wrap{max-width:660px;margin:28px auto;padding:0 14px;position:relative;z-index:1}
 .box{background:var(--s1);border:1px solid var(--bd);border-radius:14px;padding:28px 26px}
-.box h2{font-size:18px;margin-bottom:3px;color:var(--tx)}.box>.sub{font-size:12px;color:var(--tm);line-height:1.7;margin-bottom:20px}
-.site-t{display:inline-flex;align-items:center;gap:5px;background:var(--ac-d);color:var(--ac);
-padding:5px 11px;border-radius:6px;font-size:11px;font-family:'DM Mono',monospace;margin-bottom:14px}
+.box h2{font-size:18px;margin-bottom:3px;color:var(--tx)}
+.box>.sub{font-size:12px;color:var(--tm);line-height:1.7;margin-bottom:20px}
 .chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:16px}
-.chip{background:var(--s3);border:1px solid var(--bd);padding:3px 9px;border-radius:5px;
-font-size:10.5px;font-family:'DM Mono',monospace;color:var(--tm)}
+.chip{background:var(--s3);border:1px solid var(--bd);padding:3px 9px;border-radius:5px;font-size:10.5px;font-family:'DM Mono',monospace;color:var(--tm)}
 .step{background:var(--s2);border:1px solid var(--bd);border-radius:10px;padding:14px 16px;margin-bottom:10px}
 .step h3{font-size:12.5px;margin-bottom:5px;display:flex;align-items:center;gap:7px;color:var(--tx)}
-.sn{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;
-border-radius:50%;background:var(--ac-d);color:var(--ac);font-size:10px;font-weight:700}
+.sn{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--ac-d);color:var(--ac);font-size:10px;font-weight:700}
 .step p{font-size:11.5px;color:var(--tm);line-height:1.5}
 .step code{background:var(--s3);padding:1px 5px;border-radius:3px;font-family:'DM Mono',monospace;font-size:10.5px;color:var(--gn)}
 .drop-zone{border:2px dashed var(--bd);border-radius:10px;padding:30px;text-align:center;cursor:pointer;transition:all .3s;margin-bottom:14px}
@@ -57,15 +70,39 @@ border-radius:50%;background:var(--ac-d);color:var(--ac);font-size:10px;font-wei
 .drop-zone input{display:none}
 .or{display:flex;align-items:center;gap:12px;margin:14px 0;font-size:11px;color:var(--td)}
 .or::before,.or::after{content:'';flex:1;height:1px;background:var(--bd)}
-textarea.paste{width:100%;min-height:120px;background:var(--s3);border:1px solid var(--bd);
-border-radius:8px;padding:12px;color:var(--tx);font-family:'DM Mono',monospace;font-size:11.5px;resize:vertical;outline:none}
+textarea.paste{width:100%;min-height:120px;background:var(--s3);border:1px solid var(--bd);border-radius:8px;padding:12px;color:var(--tx);font-family:'DM Mono',monospace;font-size:11.5px;resize:vertical;outline:none}
 textarea.paste:focus{border-color:var(--ac)}.paste::placeholder{color:var(--td)}
 .acts{display:flex;gap:8px;margin-top:12px;align-items:center}.acts .hint{font-size:10.5px;color:var(--td);flex:1}
 .msg{padding:9px 13px;border-radius:8px;font-size:11.5px;display:none;margin-bottom:12px;line-height:1.5}
 .msg.show{display:block}.msg.er{background:var(--rd-d);color:var(--rd);border:1px solid rgba(248,113,113,.15)}
 .msg.ok{background:var(--gn-d);color:var(--gn);border:1px solid rgba(52,211,153,.15)}
 
+/* ── Dashboard ── */
 .dash{padding:20px 28px 52px;max-width:1420px;position:relative;z-index:1}.dash.off{display:none}
+
+/* Profile */
+.prof{background:var(--s1);border:1px solid var(--bd);border-radius:11px;padding:18px 22px;
+margin-bottom:20px;display:none;align-items:center;gap:16px}
+.prof.show{display:flex}
+.prof .av{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;
+justify-content:center;font-size:16px;font-weight:700;color:#fff;flex-shrink:0;box-shadow:0 3px 12px rgba(0,0,0,.3)}
+.prof .info{flex:1}.prof .nm{font-size:18px;font-weight:700;color:var(--tx)}
+.prof .rl{font-size:12px;color:var(--tm);margin-top:2px}
+.prof .sts{display:flex;gap:20px;margin-top:8px;flex-wrap:wrap}
+.prof .st{text-align:center}.prof .sv{font-size:20px;font-weight:700;font-family:'DM Mono',monospace}
+.prof .sl{font-size:9px;text-transform:uppercase;letter-spacing:.07em;color:var(--td);margin-top:2px}
+
+/* Concerns */
+.cnc{background:var(--rd-d);border:1px solid rgba(248,113,113,.2);border-radius:11px;
+padding:16px 18px;margin-bottom:20px;display:none}
+.cnc.show{display:block;opacity:0;animation:up .5s ease forwards}
+.cnc h3{font-size:13px;color:var(--rd);margin-bottom:10px;display:flex;align-items:center;gap:7px}
+.ci{display:flex;align-items:flex-start;gap:8px;padding:6px 0;border-bottom:1px solid rgba(248,113,113,.1);font-size:11.5px;line-height:1.5}
+.ci:last-child{border-bottom:none}
+.ci i{flex-shrink:0;font-size:12px;margin-top:1px}
+.ci span{color:var(--tm)}.ci span b{color:var(--rd)}
+
+/* KPIs */
 .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:20px}
 .kp{background:var(--s1);border:1px solid var(--bd);border-radius:11px;padding:16px 18px;position:relative;overflow:hidden;opacity:0;animation:up .5s ease forwards}
 .kp::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
@@ -75,93 +112,100 @@ textarea.paste:focus{border-color:var(--ac)}.paste::placeholder{color:var(--td)}
 .kp:nth-child(4){animation-delay:.18s}.kp:nth-child(4)::before{background:var(--rd)}
 .kp:nth-child(5){animation-delay:.23s}.kp:nth-child(5)::before{background:var(--pu)}
 @keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-.kp-l{font-size:9.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--tm);margin-bottom:8px;font-weight:500}
-.kp-r{display:flex;align-items:flex-end;justify-content:space-between}
-.kp-v{font-size:26px;font-weight:700;letter-spacing:-.03em;line-height:1;color:var(--tx)}
-.kp-s{font-size:9.5px;font-family:'DM Mono',monospace;padding:2px 6px;border-radius:5px;font-weight:500}
-.kp-s.up{background:var(--gn-d);color:var(--gn)}.kp-s.wn{background:var(--yl-d);color:var(--yl)}
-.kp-s.ac{background:var(--ac-d);color:var(--ac)}.kp-s.dn{background:var(--rd-d);color:var(--rd)}
+.kl{font-size:9.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--tm);margin-bottom:8px;font-weight:500}
+.kr{display:flex;align-items:flex-end;justify-content:space-between}
+.kv{font-size:26px;font-weight:700;letter-spacing:-.03em;line-height:1;color:var(--tx)}
+.ks{font-size:9.5px;font-family:'DM Mono',monospace;padding:2px 6px;border-radius:5px;font-weight:500}
+.ks.up{background:var(--gn-d);color:var(--gn)}.ks.wn{background:var(--yl-d);color:var(--yl)}
+.ks.ac{background:var(--ac-d);color:var(--ac)}.ks.dn{background:var(--rd-d);color:var(--rd)}
 
+/* Panels */
 .spl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
 .pn{background:var(--s1);border:1px solid var(--bd);border-radius:11px;padding:18px;opacity:0;animation:up .5s ease forwards;animation-delay:.2s}
-.pn-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
-.pn-t{font-size:12.5px;font-weight:700;letter-spacing:-.01em;color:var(--tx)}
-.pn-b{font-size:10px;font-family:'DM Mono',monospace;color:var(--td);background:var(--s3);padding:3px 8px;border-radius:5px}
+.ph{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.pt{font-size:12.5px;font-weight:700;letter-spacing:-.01em;color:var(--tx)}
+.pb{font-size:10px;font-family:'DM Mono',monospace;color:var(--td);background:var(--s3);padding:3px 8px;border-radius:5px}
 
+/* Goal bars */
 .gi{margin-bottom:12px}.gi:last-child{margin-bottom:0}
-.gi-t{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
-.gi-n{font-size:11.5px;font-weight:500;display:flex;align-items:center;gap:6px;max-width:70%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--tx)}
-.gi-dt{width:6px;height:6px;border-radius:50%;flex-shrink:0}
-.gi-p{font-size:11px;font-family:'DM Mono',monospace;color:var(--tm)}
-.gi-trk{height:5px;background:var(--s3);border-radius:4px;overflow:hidden}
-.gi-fl{height:100%;border-radius:4px;transition:width 1s cubic-bezier(.25,.46,.45,.94)}
-.gi-b{display:flex;justify-content:space-between;margin-top:3px}
-.gi-x{font-size:9.5px;color:var(--td);font-family:'DM Mono',monospace}
+.gt{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.gn{font-size:11.5px;font-weight:500;display:flex;align-items:center;gap:6px;max-width:70%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--tx)}
+.gd{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.gp{font-size:11px;font-family:'DM Mono',monospace;color:var(--tm)}
+.gtk{height:5px;background:var(--s3);border-radius:4px;overflow:hidden}
+.gfl{height:100%;border-radius:4px;transition:width 1s cubic-bezier(.25,.46,.45,.94)}
+.gb{display:flex;justify-content:space-between;margin-top:3px}
+.gx{font-size:9.5px;color:var(--td);font-family:'DM Mono',monospace}
 
-.dn-w{display:flex;align-items:center;gap:18px;margin-top:4px}
-.dn-s{width:100px;height:100px;transform:rotate(-90deg);flex-shrink:0}.dn-l{flex:1}
+/* Donut */
+.dw{display:flex;align-items:center;gap:18px;margin-top:4px}
+.ds{width:100px;height:100px;transform:rotate(-90deg);flex-shrink:0}.dl{flex:1}
 .li{display:flex;align-items:center;justify-content:space-between;padding:4px 0;font-size:11.5px}
-.li-l{display:flex;align-items:center;gap:6px;color:var(--tx)}
-.li-d{width:8px;height:8px;border-radius:2px;flex-shrink:0}
-.li-v{font-family:'DM Mono',monospace;font-size:10.5px;color:var(--tm)}
+.ll{display:flex;align-items:center;gap:6px;color:var(--tx)}.ld{width:8px;height:8px;border-radius:2px;flex-shrink:0}
+.lv{font-family:'DM Mono',monospace;font-size:10.5px;color:var(--tm)}
 
+/* Table */
 .tb{background:var(--s1);border:1px solid var(--bd);border-radius:11px;padding:18px;opacity:0;animation:up .5s ease forwards;animation-delay:.28s;margin-bottom:20px}
-.tb-w{overflow-x:auto}
+.tw{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:11.5px}
 thead th{text-align:left;padding:8px 10px;font-size:9.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--td);font-weight:500;border-bottom:1px solid var(--bd);white-space:nowrap;cursor:pointer;user-select:none;transition:color .2s}
 thead th:hover{color:var(--tm)}.sa::after{content:' \25B2';font-size:8px}.sd::after{content:' \25BC';font-size:8px}
 tbody tr{border-bottom:1px solid rgba(40,46,64,.35);transition:background .15s}
 tbody tr:last-child{border-bottom:none}tbody tr:hover{background:var(--s2)}
 td{padding:9px 10px;color:var(--tx);white-space:nowrap;max-width:200px;overflow:hidden;text-overflow:ellipsis}
-td.long{white-space:normal;max-width:220px;line-height:1.4;font-size:11px;color:var(--tm)}
-.pill{display:inline-flex;padding:2px 9px;border-radius:12px;font-size:10.5px;font-weight:500}
-.pill.ot{background:var(--gn-d);color:var(--gn)}.pill.ar{background:var(--yl-d);color:var(--yl)}
-.pill.bn{background:var(--rd-d);color:var(--rd)}.pill.cp{background:var(--ac-d);color:var(--ac)}.pill.ns{background:var(--s3);color:var(--td)}
+td.lg{white-space:normal;max-width:220px;line-height:1.4;font-size:11px;color:var(--tm)}
+.pl{display:inline-flex;padding:2px 9px;border-radius:12px;font-size:10.5px;font-weight:500}
+.pl.ot{background:var(--gn-d);color:var(--gn)}.pl.ar{background:var(--yl-d);color:var(--yl)}
+.pl.bn{background:var(--rd-d);color:var(--rd)}.pl.cp{background:var(--ac-d);color:var(--ac)}.pl.ns{background:var(--s3);color:var(--td)}
 .mb{width:50px;height:4px;background:var(--s3);border-radius:3px;overflow:hidden;display:inline-block;vertical-align:middle;margin-right:5px}.mf{height:100%;border-radius:3px}
 
-/* ── EMPLOYEE SPOTLIGHT — FIXED TEXT VISIBILITY ── */
-.emp-g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.emp-c{background:var(--s2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;
-display:flex;align-items:center;gap:12px;transition:border-color .2s;cursor:pointer}
-.emp-c:hover{border-color:var(--ac);background:var(--s3)}
-.emp-a{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-font-size:12px;font-weight:700;color:#fff;flex-shrink:0;box-shadow:0 2px 8px rgba(0,0,0,.3)}
-.emp-i{flex:1;min-width:0}
-.emp-n{font-size:13px;font-weight:600;color:var(--tx);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.emp-r{font-size:10.5px;color:var(--tm);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:1px}
-.emp-v{font-family:'DM Mono',monospace;font-size:14px;font-weight:700;flex-shrink:0;padding:4px 10px;
-border-radius:8px;background:var(--s3)}
+/* Employee Spotlight */
+.eg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ec{background:var(--s2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;display:flex;align-items:center;gap:12px;transition:border-color .2s;cursor:pointer}
+.ec:hover{border-color:var(--ac);background:var(--s3)}
+.ea{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;flex-shrink:0;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.ei{flex:1;min-width:0}
+.en{font-size:13px;font-weight:600;color:var(--tx);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.er{font-size:10.5px;color:var(--tm);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:1px}
+.ev{font-family:'DM Mono',monospace;font-size:14px;font-weight:700;flex-shrink:0;padding:4px 10px;border-radius:8px;background:var(--s3)}
 
-.modal-bg{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center}
-.modal-bg.show{display:flex}
-.modal{background:var(--s1);border:1px solid var(--bd);border-radius:14px;padding:24px;max-width:560px;width:90%;max-height:80vh;overflow-y:auto;animation:up .3s ease;position:relative}
-.modal h3{font-size:16px;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--bd);color:var(--tx)}
+/* Modal */
+.mb-g{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center}
+.mb-g.show{display:flex}
+.md{background:var(--s1);border:1px solid var(--bd);border-radius:14px;padding:24px;max-width:560px;width:90%;max-height:80vh;overflow-y:auto;animation:up .3s ease;position:relative}
+.md h3{font-size:16px;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--bd);color:var(--tx)}
 .mg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.mf2{display:flex;flex-direction:column;gap:3px}
-.mf2 label{font-size:9.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--td);font-weight:500}
-.mf2 .vl{font-size:12.5px;color:var(--tx);line-height:1.5}.mf2 .vl.mo{font-family:'DM Mono',monospace}
-.mf2.fl{grid-column:1/-1}
+.mf{display:flex;flex-direction:column;gap:3px}
+.mf label{font-size:9.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--td);font-weight:500}
+.mf .vl{font-size:12.5px;color:var(--tx);line-height:1.5}.mf .vl.mo{font-family:'DM Mono',monospace}
+.mf.fl{grid-column:1/-1}
 .mc{position:absolute;top:14px;right:14px;background:var(--s3);border:1px solid var(--bd);color:var(--tm);width:28px;height:28px;border-radius:6px;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center}
-.mbar{height:8px;background:var(--s3);border-radius:5px;overflow:hidden;margin-top:6px}.mbar-f{height:100%;border-radius:5px}
+.mbr{height:8px;background:var(--s3);border-radius:5px;overflow:hidden;margin-top:6px}.mbf{height:100%;border-radius:5px}
 
+/* Triple */
 .tri{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}.tri .pn{animation-delay:.32s}
-.br-r{margin-bottom:10px}.br-r:last-child{margin-bottom:0}
-.br-t{display:flex;justify-content:space-between;font-size:10.5px;margin-bottom:3px}
-.br-l{color:var(--tm)}.br-r2{font-family:'DM Mono',monospace;color:var(--td)}
-.br-bg{height:5px;background:var(--s3);border-radius:3px;overflow:hidden}
-.br-f{height:100%;border-radius:3px;transition:width .8s ease}
+.br{margin-bottom:10px}.br:last-child{margin-bottom:0}
+.bt{display:flex;justify-content:space-between;font-size:10.5px;margin-bottom:3px}
+.bl{color:var(--tm)}.br2{font-family:'DM Mono',monospace;color:var(--td)}
+.bg{height:5px;background:var(--s3);border-radius:3px;overflow:hidden}
+.bf{height:100%;border-radius:3px;transition:width .8s ease}
 .fd{display:flex;gap:8px;padding:7px 0;border-bottom:1px solid rgba(40,46,64,.3)}.fd:last-child{border-bottom:none}
-.fd-i{width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:11px}
-.fd-t{font-size:11px;line-height:1.4;color:var(--tx)}.fd-t b{font-weight:600}
-.fd-tm{font-size:9.5px;color:var(--td);font-family:'DM Mono',monospace;margin-top:1px}
+.fi{width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:11px}
+.ft{font-size:11px;line-height:1.4;color:var(--tx}.ft b{font-weight:600}
+.fm{font-size:9.5px;color:var(--td);font-family:'DM Mono',monospace;margin-top:1px}
 .cr{display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(40,46,64,.3)}.cr:last-child{border-bottom:none}
-.cr-l{display:flex;align-items:center;gap:8px}
-.cr-i{width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px}
-.cr-n{font-size:11.5px;font-weight:500;color:var(--tx)}.cr-s{font-size:9.5px;color:var(--td)}
-.cr-v{font-family:'DM Mono',monospace;font-size:11.5px;font-weight:500}
+.cl{display:flex;align-items:center;gap:8px}
+.ci2{width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px}
+.cn{font-size:11.5px;font-weight:500;color:var(--tx)}.cs{font-size:9.5px;color:var(--td)}
+.cv{font-family:'DM Mono',monospace;font-size:11.5px;font-weight:500}
 
-@media(max-width:1200px){.spl,.tri{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(3,1fr)}.hd,.dash{padding-left:14px;padding-right:14px}.emp-g{grid-template-columns:1fr}.mg{grid-template-columns:1fr}}
-@media(max-width:768px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--gn);
+color:#080a10;padding:8px 20px;border-radius:8px;font-size:12px;font-weight:600;
+z-index:300;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.show{opacity:1}
+
+@media(max-width:1200px){.spl,.tri{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(3,1fr)}.hd,.dash,.ebar{padding-left:14px;padding-right:14px}.eg{grid-template-columns:1fr}.mg{grid-template-columns:1fr}}
+@media(max-width:768px){.kpis{grid-template-columns:repeat(2,1fr)}.prof{flex-direction:column;text-align:center}.prof .sts{justify-content:center}}
 @media(max-width:480px){.kpis{grid-template-columns:1fr}}
 </style>
 </head>
@@ -169,23 +213,30 @@ border-radius:8px;background:var(--s3)}
 
 <div class="hd">
 <div class="hd-l"><div class="lg">F</div><h1>Frisco Reference <em>Goals &amp; KPI Dashboard</em></h1></div>
-<div class="hd-r"><div class="tag" id="tag"><span class="dt"></span> Ready</div></div>
+<div class="hd-r">
+<div class="tag" id="tag"><span class="dt"></span> Ready</div>
+<button class="btn btn-o btn-sm" id="bImp" style="display:none" onclick="showImport()">Import New CSV</button>
+</div>
 </div>
 
-<div class="wrap" id="cfgW">
+<!-- Employee Switcher -->
+<div class="ebar off" id="ebar"><span class="lbl">View:</span><span id="ebtns"></span></div>
+
+<!-- Import Panel -->
+<div class="wrap" id="impW">
 <div class="box">
-<h2>Import Your Microsoft List Data</h2>
-<p class="sub">Export from Microsoft Lists and load it here instantly.</p>
+<h2>Import Your Microsoft List</h2>
+<p class="sub">Export from Microsoft Lists and load it here. All 11 columns auto-detected.</p>
 
 <div class="step">
-<h3><span class="sn">1</span> Export your data</h3>
-<p>Open your list in Microsoft Lists. <b>Select all rows</b> (click the circle at top-left of the list),
-then <b>Ctrl+C</b> to copy. You can also click <b>"Export to Excel"</b> and save as CSV.</p>
+<h3><span class="sn">1</span> Copy from Microsoft Lists</h3>
+<p>Open your list &rarr; click the <b>circle checkbox</b> at the top-left to select all &rarr; <b>Ctrl+C</b>.
+<br>Or click <b>"Export to Excel"</b> and save as <b>CSV</b>.</p>
 </div>
 
 <div class="step">
-<h3><span class="sn">2</span> Paste or drop below</h3>
-<p>Paste the copied data or drop a CSV file. All 11 columns are auto-detected.</p>
+<h3><span class="sn">2</span> Load below</h3>
+<p>Drop the CSV file or paste directly. Employee views are generated automatically.</p>
 </div>
 
 <div class="chips">
@@ -200,115 +251,80 @@ then <b>Ctrl+C</b> to copy. You can also click <b>"Export to Excel"</b> and save
 <div class="drop-zone" id="dz"><h3>Drop CSV file here</h3><p>or click to browse</p>
 <input type="file" id="fi" accept=".csv,.txt,.tsv"></div>
 <div class="or">or paste your data directly</div>
-<textarea class="paste" id="pa" placeholder="Paste CSV data here.&#10;&#10;First row = column headers from your list.&#10;Then each row = one goal/KPI entry."></textarea>
+<textarea class="paste" id="pa" placeholder="Paste CSV data here.&#10;&#10;First row = column headers&#10;Each row after = one goal/KPI"></textarea>
 <div class="acts">
-<span class="hint">Works with tab-separated, comma-separated, or semicolon-separated data</span>
+<span class="hint">Accepts CSV, tab-separated, or copied table data</span>
 <button class="btn btn-o" onclick="loadSample()">Load Sample</button>
 <button class="btn btn-p" onclick="processData()">Load Data</button>
 </div>
 </div>
 </div>
 
-<div class="modal-bg" id="mBg" onclick="if(event.target===this)this.classList.remove('show')">
-<div class="modal"><button class="mc" onclick="document.getElementById('mBg').classList.remove('show')">&times;</button><div id="mC"></div></div></div>
+<!-- Modal -->
+<div class="mb-g" id="mBg" onclick="if(event.target===this)this.classList.remove('show')">
+<div class="md"><button class="mc" onclick="document.getElementById('mBg').classList.remove('show')">&times;</button><div id="mC"></div></div></div>
 
+<div class="toast" id="toast">Link copied to clipboard</div>
+
+<!-- Dashboard -->
 <div class="dash off" id="dsh">
+
+<!-- Employee Profile (shown when filtered) -->
+<div class="prof" id="prof">
+<div class="av" id="pAv"></div>
+<div class="info"><div class="nm" id="pNm"></div><div class="rl" id="pRl"></div>
+<div class="sts" id="pSt"></div></div>
+<button class="btn btn-o btn-sm" onclick="copyLink()" style="flex-shrink:0">Copy Link</button>
+</div>
+
+<!-- Concerns -->
+<div class="cnc" id="cnc"><h3>&#9888; Concerns Requiring Attention</h3><div id="cList"></div></div>
+
+<!-- KPIs -->
 <div class="kpis" id="kp"></div>
+
+<!-- Split -->
 <div class="spl">
-<div class="pn"><div class="pn-h"><div class="pn-t">Goal Progress</div><div class="pn-b" id="gB">0</div></div><div id="gBa"></div></div>
-<div class="pn" style="animation-delay:.24s"><div class="pn-h"><div class="pn-t">Status Breakdown</div></div><div class="dn-w" id="dW"></div></div>
+<div class="pn"><div class="ph"><div class="pt">Goal Progress</div><div class="pb" id="gB">0</div></div><div id="gBa"></div></div>
+<div class="pn" style="animation-delay:.24s"><div class="ph"><div class="pt">Status Breakdown</div></div><div class="dw" id="dW"></div></div>
 </div>
-<div class="pn" style="margin-bottom:20px;animation-delay:.26s"><div class="pn-h"><div class="pn-t">Employee Spotlight</div><div class="pn-b" id="eB">0</div></div><div class="emp-g" id="eG"></div></div>
-<div class="tb"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px"><div class="pn-t">All Goals &amp; KPIs</div><div class="pn-b" id="tB">0</div></div>
-<div class="tb-w"><table><thead><tr id="tH"></tr></thead><tbody id="tBo"></tbody></table></div></div>
+
+<!-- Employee Spotlight (All view only) -->
+<div class="pn" style="margin-bottom:20px;animation-delay:.26s" id="empSec">
+<div class="ph"><div class="pt">Employee Spotlight</div><div class="pb" id="eB">0</div></div>
+<div class="eg" id="eG"></div></div>
+
+<!-- Table -->
+<div class="tb"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+<div class="pt">Goals &amp; KPIs</div><div class="pb" id="tB">0</div></div>
+<div class="tw"><table><thead><tr id="tH"></tr></thead><tbody id="tBo"></tbody></table></div></div>
+
+<!-- Triple -->
 <div class="tri">
-<div class="pn"><div class="pn-h"><div class="pn-t">Progress Distribution</div></div><div id="pD"></div></div>
-<div class="pn"><div class="pn-h"><div class="pn-t">OKR Objectives</div></div><div id="oV"></div></div>
-<div class="pn"><div class="pn-h"><div class="pn-t">Upcoming Deadlines</div></div><div id="dl"></div></div>
+<div class="pn"><div class="ph"><div class="pt">Progress Distribution</div></div><div id="pD"></div></div>
+<div class="pn"><div class="ph"><div class="pt">OKR Objectives</div></div><div id="oV"></div></div>
+<div class="pn"><div class="ph"><div class="pt">Upcoming Deadlines</div></div><div id="dl"></div></div>
 </div>
-<div style="text-align:center;padding:16px"><button class="btn btn-o" onclick="showCfg()">Import New Data</button></div>
+
+<div style="text-align:center;padding:16px"><button class="btn btn-o" onclick="showImport()">Import New CSV</button></div>
 </div>
 
 <script>
+/* ── File handling ── */
 var dz=document.getElementById("dz"),fi=document.getElementById("fi");
 dz.addEventListener("dragover",function(e){e.preventDefault();dz.classList.add("over")});
 dz.addEventListener("dragleave",function(){dz.classList.remove("over")});
 dz.addEventListener("drop",function(e){e.preventDefault();dz.classList.remove("over");if(e.dataTransfer.files.length)readF(e.dataTransfer.files[0])});
 fi.addEventListener("change",function(){if(this.files[0])readF(this.files[0])});
 dz.addEventListener("click",function(){fi.click()});
-
 function readF(f){var r=new FileReader();r.onload=function(e){document.getElementById("pa").value=e.target.result;msg("File loaded: "+f.name,"ok")};r.readAsText(f)}
 function msg(t,c){var e=document.getElementById("cMsg");e.className="msg show "+c;e.textContent=t}
-function showCfg(){document.getElementById("cfgW").style.display="";document.getElementById("dsh").classList.add("off")}
+function showImport(){document.getElementById("impW").style.display="";document.getElementById("dsh").classList.add("off")}
+function hideImport(){document.getElementById("impW").style.display="none";if(allMapped.length)document.getElementById("dsh").classList.remove("off")}
 
-function parseCSV(text){
-var lines=text.split(/\r?\n/).filter(function(l){return l.trim()});
-if(lines.length<2)return null;
-var delim=",",best=0;
-[",","\t",";","|"].forEach(function(d){var c=(lines[0].split(d).length);if(c>best){best=c;delim=d}});
-function splitLine(line){var res=[],cur="",inQ=false;
-for(var i=0;i<line.length;i++){var ch=line[i];
-if(ch==='"'){if(inQ&&line[i+1]==='"'){cur+='"';i++}else inQ=!inQ}
-else if(ch===delim&&!inQ){res.push(cur.trim());cur=""}else cur+=ch}
-res.push(cur.trim());return res}
-var headers=splitLine(lines[0]),rows=[];
-for(var j=1;j<lines.length;j++){var vals=splitLine(lines[j]),obj={};
-for(var k=0;k<headers.length;k++)obj[headers[k]]=vals[k]||"";rows.push(obj)}
-return rows}
-
-var AL={employee:["employee name","employee","name","staff","person"],
-role:["role","title","position","job title"],goal:["goal name","goal","objective name","kpi name"],
-okr:["okr objective","okr","objective","strategic objective"],
-kpi:["kpi deliverable","kpi","deliverable","metric"],
-target:["target value","target","goal value","expected","benchmark"],
-current:["current value","current","actual","result","measured"],
-progress:["progress","percent","percentage","completion","complete","pct"],
-status:["status","state","health","tracking"],
-dueDate:["target date","due date","deadline","end date","date"],
-notes:["note/obstacles","notes","obstacles","note","comments","blockers"]};
-
-function autoMap(headers){var map={};
-Object.keys(AL).forEach(function(field){var aliases=AL[field];
-for(var a=0;a<aliases.length;a++)for(var h=0;h<headers.length;h++)
-if(headers[h].toLowerCase().trim()===aliases[a]){map[field]=headers[h];return}
-for(a=0;a<aliases.length;a++)for(h=0;h<headers.length;h++)
-if(headers[h].toLowerCase().indexOf(aliases[a])!==-1&&!map[field]){map[field]=headers[h];return}});
-return map}
-
-var raw=[],mapping={};
-function processData(){
-var rawT=document.getElementById("pa").value.trim();
-if(!rawT){msg("Paste or drop some data first.","er");return}
-var rows=parseCSV(rawT);
-if(!rows||!rows.length){msg("Could not parse. Make sure it is CSV or tab-separated.","er");return}
-raw=rows;mapping=autoMap(Object.keys(rows[0]));
-render();document.getElementById("cfgW").style.display="none";
-document.getElementById("dsh").classList.remove("off");
-msg("Loaded "+rows.length+" rows successfully.","ok");
-document.getElementById("tag").innerHTML='<span class="dt on"></span> '+rows.length+" items loaded";}
-
-function loadSample(){
-raw=[{"Employee name":"Sarah Kim","Role":"Revenue Analyst","Goal name":"Revenue Growth","OKR objective":"Increase Q3 revenue by 20%","KPI deliverable":"Close $500K in new deals","Target Value":"$500K","Current Value":"$410K","Progress":"82","Status":"On Track","Target Date":"2026-12-31","Note/obstacles":"Need leads from marketing"},
-{"Employee name":"James Lopez","Role":"Account Manager","Goal name":"Customer Retention","OKR objective":"Reduce churn below 5%","KPI deliverable":"Maintain 95% renewal rate","Target Value":"95%","Current Value":"91%","Progress":"91","Status":"On Track","Target Date":"2026-09-30","Note/obstacles":"3 large accounts at risk"},
-{"Employee name":"Maria Patel","Role":"Growth Lead","Goal name":"New User Acquisition","OKR objective":"Scale user base to 50K","KPI deliverable":"Drive 50K signups","Target Value":"50K","Current Value":"32K","Progress":"64","Status":"At Risk","Target Date":"2026-11-15","Note/obstacles":"Campaign budget cut by 30%"},
-{"Employee name":"Alex Torres","Role":"Product Manager","Goal name":"Product Launches Q3","OKR objective":"Ship 6 new features","KPI deliverable":"Complete 6 releases","Target Value":"6","Current Value":"3 of 6","Progress":"45","Status":"At Risk","Target Date":"2026-09-30","Note/obstacles":"Dev team overloaded"},
-{"Employee name":"Dana White","Role":"HR Director","Goal name":"Employee NPS Score","OKR objective":"Improve satisfaction","KPI deliverable":"Achieve NPS 4.5/5","Target Value":"4.5/5","Current Value":"4.4/5","Progress":"88","Status":"On Track","Target Date":"2026-12-31","Note/obstacles":"Remote work policy debate"},
-{"Employee name":"Chris Rivera","Role":"Support Manager","Goal name":"Support Response Time","OKR objective":"Reduce response to under 2h","KPI deliverable":"Avg response < 2h","Target Value":"< 2h","Current Value":"4.2h","Progress":"33","Status":"Behind","Target Date":"2026-10-31","Note/obstacles":"Understaffed, hiring 2 more"},
-{"Employee name":"Nina Shah","Role":"Engineering Lead","Goal name":"Sprint Velocity","OKR objective":"Increase velocity to 55pts","KPI deliverable":"Avg 55 pts per sprint","Target Value":"55 pts","Current Value":"42 pts","Progress":"76","Status":"On Track","Target Date":"2026-12-31","Note/obstacles":"New dev joining Sept"},
-{"Employee name":"DevOps Team","Role":"Infrastructure","Goal name":"Platform Uptime SLA","OKR objective":"Maintain 99.99% uptime","KPI deliverable":"99.99% monthly uptime","Target Value":"99.99%","Current Value":"99.95%","Progress":"99","Status":"Completed","Target Date":"2026-12-31","Note/obstacles":"Minor outage in July"},
-{"Employee name":"Leah Martinez","Role":"Content Strategist","Goal name":"Content Pipeline","OKR objective":"Publish 48 blog posts","KPI deliverable":"48 posts published","Target Value":"48 posts","Current Value":"26 posts","Progress":"55","Status":"At Risk","Target Date":"2026-12-31","Note/obstacles":"Writer left, need freelance"},
-{"Employee name":"Mike Huang","Role":"Backend Dev","Goal name":"API Response Time","OKR objective":"Reduce latency below 200ms","KPI deliverable":"P95 under 200ms","Target Value":"< 200ms","Current Value":"245ms","Progress":"70","Status":"On Track","Target Date":"2026-11-30","Note/obstacles":"Cache layer helping"},
-{"Employee name":"Tom Baker","Role":"Partnerships","Goal name":"Partner Integrations","OKR objective":"Launch 10 partner APIs","KPI deliverable":"10 integrations live","Target Value":"10","Current Value":"2 of 10","Progress":"20","Status":"Not Started","Target Date":"2027-03-31","Note/obstacles":"Legal review pending"},
-{"Employee name":"InfoSec Team","Role":"Security","Goal name":"Security Audit Pass","OKR objective":"Pass annual audit","KPI deliverable":"Zero critical findings","Target Value":"100%","Current Value":"100%","Progress":"100","Status":"Completed","Target Date":"2026-08-15","Note/obstacles":"Audit passed Aug 10"}];
-mapping={employee:"Employee name",role:"Role",goal:"Goal name",okr:"OKR objective",kpi:"KPI deliverable",target:"Target Value",current:"Current Value",progress:"Progress",status:"Status",dueDate:"Target Date",notes:"Note/obstacles"};
-render();document.getElementById("cfgW").style.display="none";
-document.getElementById("dsh").classList.remove("off");
-document.getElementById("tag").innerHTML='<span class="dt on"></span> 12 sample items';
-msg("Sample data loaded with 12 goals.","ok")}
-
-function gv(row,key){var col=mapping[key];if(!col)return"";var v=row[col];if(v&&typeof v==="object"){if(v.Title)return v.Title;if(v.results)return v.results.join(", ")}return v!=null?String(v):""}
-var AC2=["#4f8cff","#34d399","#fbbf24","#f87171","#a78bfa","#22d3ee","#f472b6","#fb923c"];
-function av(n){var h=0,s=String(n);for(var i=0;i<s.length;i++)h=s.charCodeAt(i)+((h<<5)-h);return AC2[Math.abs(h)%AC2.length]}
+/* ── Helpers ── */
+var AC=["#4f8cff","#34d399","#fbbf24","#f87171","#a78bfa","#22d3ee","#f472b6","#fb923c"];
+function av(n){var h=0,s=String(n);for(var i=0;i<s.length;i++)h=s.charCodeAt(i)+((h<<5)-h);return AC[Math.abs(h)%AC.length]}
 function ini(n){if(!n)return"?";var p=String(n).trim().split(/\s+/);return p.length>=2?(p[0][0]+p[p.length-1][0]).toUpperCase():n.substring(0,2).toUpperCase()}
 function ns(s){var l=String(s).toLowerCase().trim();
 if(["complete","completed","done","closed"].indexOf(l)!==-1)return"cp";
@@ -317,85 +333,207 @@ if(["at risk","at-risk","warning","amber","yellow"].indexOf(l)!==-1)return"ar";
 if(["behind","off track","blocked","critical","red"].indexOf(l)!==-1)return"bn";
 if(["not started","not-started","planned","new"].indexOf(l)!==-1)return"ns";return"ot"}
 function sl(k){return{cp:"Completed",ot:"On Track",ar:"At Risk",bn:"Behind",ns:"Not Started"}[k]||k}
-function bc(p){return p>=80?"var(--gn)":p>=50?"var(--yl)":p>=25?"var(--rd)":"var(--td)"}
 function bcn(p){return p>=80?"#34d399":p>=50?"#fbbf24":p>=25?"#f87171":"#4a5068"}
 function fd(d){if(!d)return"\u2014";try{return new Date(d).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})}catch(e){return d}}
 
-var sC=null,sD="asc",tI=[];
-function render(){
-var items=raw.map(function(r){var prog=parseFloat(String(gv(r,"progress")).replace(/[^0-9.\-]/g,""))||0;
-return{employee:gv(r,"employee"),role:gv(r,"role"),goal:gv(r,"goal"),okr:gv(r,"okr"),kpi:gv(r,"kpi"),target:gv(r,"target"),current:gv(r,"current"),progress:prog,status:gv(r,"status"),dueDate:gv(r,"dueDate"),notes:gv(r,"notes")}});
-rKPI(items);rGoals(items);rDonut(items);rEmp(items);rTable(items);rTri(items)}
+var allRaw=[],allMapped=[],mapping={},curEmp="ALL";
+
+/* ── URL Params ── */
+function getP(k){return new URLSearchParams(window.location.search).get(k)}
+function setP(k,v){var u=new URL(window.location);if(v&&v!=="ALL")u.searchParams.set(k,v);else u.searchParams.delete(k);window.history.replaceState({},"",u)}
+
+/* ── Employee Switcher ── */
+function buildBar(){
+var emps={};allMapped.forEach(function(i){if(i.employee){if(!emps[i.employee])emps[i.employee]=0;emps[i.employee]++}});
+var names=Object.keys(emps).sort(),bar=document.getElementById("ebtns");bar.innerHTML="";
+
+var ab=document.createElement("button");ab.className="ebtn"+(curEmp==="ALL"?" on":"");
+ab.innerHTML="All Employees <span class='cnt'>"+allMapped.length+"</span>";
+ab.onclick=function(){sw("ALL")};bar.appendChild(ab);
+
+names.forEach(function(n){var b=document.createElement("button");
+b.className="ebtn"+(curEmp===n?" on":"");
+b.innerHTML=n+" <span class='cnt'>"+emps[n]+"</span>";
+b.onclick=function(){sw(n)};bar.appendChild(b)});
+document.getElementById("ebar").classList.remove("off");
+
+var ue=getP("employee");if(ue&&emps[ue])sw(ue);
+}
+
+function sw(name){
+curEmp=name;setP("employee",name);
+document.querySelectorAll(".ebtn").forEach(function(b){
+var isAll=name==="ALL"&&b.textContent.indexOf("All")!==-1;
+var isMatch=b.textContent.indexOf(name)!==-1&&!isAll;
+b.classList.toggle("on",isAll||isMatch)});
+
+var items;
+if(name==="ALL"){items=allMapped;document.getElementById("prof").classList.remove("show");document.getElementById("empSec").style.display=""}
+else{items=allMapped.filter(function(i){return i.employee===name});showProf(name,items);document.getElementById("empSec").style.display="none"}
+render(items)}
+
+function showProf(name,items){
+var p=document.getElementById("prof"),role=items[0]?items[0].role:"",c={ot:0,ar:0,bn:0,cp:0,ns:0};
+items.forEach(function(i){c[ns(i.status)]++});
+var avg=items.length?Math.round(items.reduce(function(s,i){return s+i.progress},0)/items.length):0;
+document.getElementById("pAv").style.background=av(name);document.getElementById("pAv").textContent=ini(name);
+document.getElementById("pNm").textContent=name;document.getElementById("pRl").textContent=role||"";
+document.getElementById("pSt").innerHTML=
+'<div class="st"><div class="sv" style="color:var(--ac)">'+items.length+'</div><div class="sl">Goals</div></div>'+
+'<div class="st"><div class="sv" style="color:'+bcn(avg)+'">'+avg+'%</div><div class="sl">Avg Progress</div></div>'+
+'<div class="st"><div class="sv" style="color:var(--gn)">'+c.ot+'</div><div class="sl">On Track</div></div>'+
+'<div class="st"><div class="sv" style="color:var(--rd)">'+(c.ar+c.bn)+'</div><div class="sl">At Risk</div></div>'+
+'<div class="st"><div class="sv" style="color:var(--ac)">'+c.cp+'</div><div class="sl">Done</div></div>';
+p.classList.add("show")}
+
+function copyLink(){
+var u=new URL(window.location);u.searchParams.set("employee",curEmp);
+navigator.clipboard.writeText(u.toString()).then(function(){
+var t=document.getElementById("toast");t.classList.add("show");setTimeout(function(){t.classList.remove("show")},2000)})}
+
+/* ── CSV Parse ── */
+function parseCSV(text){var lines=text.split(/\r?\n/).filter(function(l){return l.trim()});if(lines.length<2)return null;
+var delim=",",best=0;[",","\t",";","|"].forEach(function(d){var c=(lines[0].split(d).length);if(c>best){best=c;delim=d}});
+function sL(line){var res=[],cur="",inQ=false;for(var i=0;i<line.length;i++){var ch=line[i];
+if(ch==='"'){if(inQ&&line[i+1]==='"'){cur+='"';i++}else inQ=!inQ}else if(ch===delim&&!inQ){res.push(cur.trim());cur=""}else cur+=ch}res.push(cur.trim());return res}
+var h=sL(lines[0]),rows=[];for(var j=1;j<lines.length;j++){var v=sL(lines[j]),o={};
+for(var k=0;k<h.length;k++)o[h[k]]=v[k]||"";rows.push(o)}return rows}
+
+var AL={employee:["employee name","employee","name","staff"],role:["role","title","position"],
+goal:["goal name","goal","objective name"],okr:["okr objective","okr","objective"],
+kpi:["kpi deliverable","kpi","deliverable"],target:["target value","target","expected"],
+current:["current value","current","actual"],progress:["progress","percent","percentage","completion"],
+status:["status","state","health"],dueDate:["target date","due date","deadline","date"],
+notes:["note/obstacles","notes","obstacles","note","comments"]};
+function autoMap(headers){var map={};Object.keys(AL).forEach(function(f){var als=AL[f];
+for(var a=0;a<als.length;a++)for(var h=0;h<headers.length;h++)if(headers[h].toLowerCase().trim()===als[a]){map[f]=headers[h];return}
+for(a=0;a<als.length;a++)for(h=0;h<headers.length;h++)if(headers[h].toLowerCase().indexOf(als[a])!==-1&&!map[f]){map[f]=headers[h];return}});return map}
+
+function gv(row,key){var col=mapping[key];if(!col)return"";var v=row[col];if(v&&typeof v==="object"){if(v.Title)return v.Title;if(v.results)return v.results.join(", ")}return v!=null?String(v):""}
+function mapAll(raw){return raw.map(function(r){var p=parseFloat(String(gv(r,"progress")).replace(/[^0-9.\-]/g,""))||0;
+return{employee:gv(r,"employee"),role:gv(r,"role"),goal:gv(r,"goal"),okr:gv(r,"okr"),kpi:gv(r,"kpi"),
+target:gv(r,"target"),current:gv(r,"current"),progress:p,status:gv(r,"status"),dueDate:gv(r,"dueDate"),notes:gv(r,"notes")}})}
+
+/* ── Process ── */
+function processData(){
+var t=document.getElementById("pa").value.trim();if(!t){msg("Paste or drop data first.","er");return}
+var rows=parseCSV(t);if(!rows||!rows.length){msg("Could not parse data.","er");return}
+allRaw=rows;mapping=autoMap(Object.keys(rows[0]));allMapped=mapAll(allRaw);
+hideImport();buildBar();msg("Loaded "+rows.length+" rows.","ok");
+document.getElementById("tag").innerHTML='<span class="dt on"></span> '+allMapped.length+" items";}
+
+function loadSample(){
+allRaw=[
+{"Employee name":"Sarah Kim","Role":"Revenue Analyst","Goal name":"Revenue Growth","OKR objective":"Increase Q3 revenue by 20%","KPI deliverable":"Close $500K in new deals","Target Value":"$500K","Current Value":"$410K","Progress":"82","Status":"On Track","Target Date":"2026-12-31","Note/obstacles":"Need leads from marketing"},
+{"Employee name":"Sarah Kim","Role":"Revenue Analyst","Goal name":"Pipeline Coverage","OKR objective":"Maintain 3x pipeline","KPI deliverable":"$1.5M pipeline","Target Value":"$1.5M","Current Value":"$1.2M","Progress":"80","Status":"On Track","Target Date":"2026-09-30","Note/obstacles":"Good momentum"},
+{"Employee name":"James Lopez","Role":"Account Manager","Goal name":"Customer Retention","OKR objective":"Reduce churn below 5%","KPI deliverable":"95% renewal rate","Target Value":"95%","Current Value":"91%","Progress":"91","Status":"On Track","Target Date":"2026-09-30","Note/obstacles":"3 large accounts at risk"},
+{"Employee name":"Maria Patel","Role":"Growth Lead","Goal name":"New User Acquisition","OKR objective":"Scale to 50K users","KPI deliverable":"Drive 50K signups","Target Value":"50K","Current Value":"32K","Progress":"64","Status":"At Risk","Target Date":"2026-11-15","Note/obstacles":"Budget cut 30%"},
+{"Employee name":"Maria Patel","Role":"Growth Lead","Goal name":"Referral Program","OKR objective":"Launch referral system","KPI deliverable":"500 referrals/month","Target Value":"500","Current Value":"120","Progress":"24","Status":"Behind","Target Date":"2026-10-01","Note/obstacles":"Dev delayed"},
+{"Employee name":"Alex Torres","Role":"Product Manager","Goal name":"Product Launches Q3","OKR objective":"Ship 6 features","KPI deliverable":"6 releases","Target Value":"6","Current Value":"3 of 6","Progress":"45","Status":"At Risk","Target Date":"2026-09-30","Note/obstacles":"Dev overloaded"},
+{"Employee name":"Dana White","Role":"HR Director","Goal name":"Employee NPS","OKR objective":"Improve satisfaction","KPI deliverable":"NPS 4.5/5","Target Value":"4.5/5","Current Value":"4.4/5","Progress":"88","Status":"On Track","Target Date":"2026-12-31","Note/obstacles":"Policy debate"},
+{"Employee name":"Chris Rivera","Role":"Support Manager","Goal name":"Response Time","OKR objective":"Under 2h avg","KPI deliverable":"< 2h response","Target Value":"< 2h","Current Value":"4.2h","Progress":"33","Status":"Behind","Target Date":"2026-10-31","Note/obstacles":"Hiring 2 more"},
+{"Employee name":"Nina Shah","Role":"Engineering Lead","Goal name":"Sprint Velocity","OKR objective":"55pts per sprint","KPI deliverable":"55 pts avg","Target Value":"55 pts","Current Value":"42 pts","Progress":"76","Status":"On Track","Target Date":"2026-12-31","Note/obstacles":"New dev joining"},
+{"Employee name":"Leah Martinez","Role":"Content Strategist","Goal name":"Content Pipeline","OKR objective":"48 blog posts","KPI deliverable":"48 posts","Target Value":"48","Current Value":"26","Progress":"55","Status":"At Risk","Target Date":"2026-12-31","Note/obstacles":"Writer left"},
+{"Employee name":"Mike Huang","Role":"Backend Dev","Goal name":"API Latency","OKR objective":"< 200ms P95","KPI deliverable":"P95 under 200ms","Target Value":"< 200ms","Current Value":"245ms","Progress":"70","Status":"On Track","Target Date":"2026-11-30","Note/obstacles":"Cache helping"},
+{"Employee name":"Tom Baker","Role":"Partnerships","Goal name":"Partner Integrations","OKR objective":"10 partner APIs","KPI deliverable":"10 live","Target Value":"10","Current Value":"2 of 10","Progress":"20","Status":"Not Started","Target Date":"2027-03-31","Note/obstacles":"Legal pending"}];
+mapping={employee:"Employee name",role:"Role",goal:"Goal name",okr:"OKR objective",kpi:"KPI deliverable",target:"Target Value",current:"Current Value",progress:"Progress",status:"Status",dueDate:"Target Date",notes:"Note/obstacles"};
+allMapped=mapAll(allRaw);hideImport();buildBar();
+document.getElementById("tag").innerHTML='<span class="dt on"></span> 12 sample items';}
+
+/* ── Render ── */
+function render(items){
+rCnc(items);rKPI(items);rGoals(items);rDonut(items);rTable(items);rTri(items);
+if(curEmp==="ALL")rEmp(allMapped)}
+
+function rCnc(items){var c=[];
+items.forEach(function(it){var sk=ns(it.status);
+if(sk==="bn")c.push("&#128308; <span><b>"+it.goal+"</b> ("+it.employee+") is <b>Behind</b> at "+it.progress+"%. "+(it.notes||"")+"</span>");
+if(sk==="ar")c.push("&#128992; <span><b>"+it.goal+"</b> ("+it.employee+") is <b>At Risk</b> at "+it.progress+"%. "+(it.notes||"")+"</span>");
+if(it.dueDate){var d=Math.ceil((new Date(it.dueDate)-new Date())/(1e3*60*60*24));
+if(d<0&&sk!=="cp")c.push("&#128308; <span><b>"+it.goal+"</b> is <b>overdue "+Math.abs(d)+" days</b>.</span>");
+else if(d<=14&&d>=0&&it.progress<70)c.push("&#128992; <span><b>"+it.goal+"</b> has "+d+" days left at "+it.progress+"%.</span>")}
+if(it.progress<25&&sk!=="ns")c.push("&#128993; <span><b>"+it.goal+"</b> has very low progress at "+it.progress+"%.</span>")});
+var box=document.getElementById("cnc");
+if(c.length){document.getElementById("cList").innerHTML=c.slice(0,8).map(function(x){return'<div class="ci"><i>'+x+'</i></div>'}).join("");box.classList.add("show")}else{box.classList.remove("show")}}
 
 function rKPI(items){var n=items.length,c={ot:0,ar:0,bn:0,cp:0,ns:0};
 items.forEach(function(i){c[ns(i.status)]++});var avg=n?Math.round(items.reduce(function(s,i){return s+i.progress},0)/n):0;
-var em={};items.forEach(function(i){if(i.employee)em[i.employee]=1});
 var d=[{l:"Total Goals",v:n,s:"",t:"ac"},{l:"On Track",v:c.ot,s:n?Math.round(c.ot/n*100)+"%":"",t:"up"},
 {l:"At Risk",v:c.ar+c.bn,s:n?Math.round((c.ar+c.bn)/n*100)+"%":"",t:"wn"},
-{l:"Employees",v:Object.keys(em).length,s:"",t:"ac"},{l:"Avg Progress",v:avg+"%",s:"",t:avg>=70?"up":avg>=40?"wn":"dn"}];
-document.getElementById("kp").innerHTML=d.map(function(k){return'<div class="kp"><div class="kp-l">'+k.l+'</div><div class="kp-r"><div class="kp-v">'+k.v+'</div>'+(k.s?'<span class="kp-s '+k.t+'">'+k.s+'</span>':"")+'</div></div>'}).join("")}
+{l:"Completed",v:c.cp,s:"",t:"ac"},{l:"Avg Progress",v:avg+"%",s:"",t:avg>=70?"up":avg>=40?"wn":"dn"}];
+document.getElementById("kp").innerHTML=d.map(function(k){return'<div class="kp"><div class="kl">'+k.l+'</div><div class="kr"><div class="kv">'+k.v+'</div>'+(k.s?'<span class="ks '+k.t+'">'+k.s+'</span>':"")+'</div></div>'}).join("")}
 
 function rGoals(items){var cm={cp:"#4f8cff",ot:"#34d399",ar:"#fbbf24",bn:"#f87171",ns:"#4a5068"};
 var sorted=items.slice().sort(function(a,b){return b.progress-a.progress}).slice(0,10);
 document.getElementById("gB").textContent=items.length+" total";var el=document.getElementById("gBa");el.innerHTML="";
 sorted.forEach(function(gi,i){var sk=ns(gi.status),c=cm[sk]||"#4f8cff";
 var d=document.createElement("div");d.className="gi";d.style.cursor="pointer";
-d.innerHTML='<div class="gi-t"><div class="gi-n" title="'+gi.goal+'"><span class="gi-dt" style="background:'+c+'"></span>'+(gi.goal||"Untitled")+'</div><div class="gi-p">'+gi.progress+'%</div></div><div class="gi-trk"><div class="gi-fl" style="width:0%;background:'+c+'"></div></div><div class="gi-b"><span class="gi-x">'+(gi.employee||"\u2014")+'</span><span class="gi-x">'+(gi.current||"\u2014")+" / "+(gi.target||"\u2014")+'</span></div>';
-d.onclick=(function(it){return function(){sD2(it)}})(gi);el.appendChild(d);
-setTimeout((function(b,p){return function(){b.style.width=Math.min(p,100)+"%"}})(d.querySelector(".gi-fl"),gi.progress),120+i*50)})}
+d.innerHTML='<div class="gt"><div class="gn" title="'+gi.goal+'"><span class="gd" style="background:'+c+'"></span>'+(gi.goal||"Untitled")+'</div><div class="gp">'+gi.progress+'%</div></div><div class="gtk"><div class="gfl" style="width:0%;background:'+c+'"></div></div><div class="gb"><span class="gx">'+(gi.employee||"\u2014")+'</span><span class="gx">'+(gi.current||"\u2014")+" / "+(gi.target||"\u2014")+'</span></div>';
+d.onclick=(function(it){return function(){modal(it)}})(gi);el.appendChild(d);
+setTimeout((function(b,p){return function(){b.style.width=Math.min(p,100)+"%"}})(d.querySelector(".gfl"),gi.progress),120+i*50)})}
 
 function rDonut(items){var c={ot:0,ar:0,bn:0,cp:0,ns:0};items.forEach(function(i){c[ns(i.status)]++});
 var n=items.length||1,segs=[{k:"ot",c:"#34d399",l:"On Track"},{k:"ar",c:"#fbbf24",l:"At Risk"},{k:"bn",c:"#f87171",l:"Behind"},{k:"cp",c:"#4f8cff",l:"Completed"},{k:"ns",c:"#4a5068",l:"Not Started"}];
 var C=2*Math.PI*48,off=0,circ="";segs.forEach(function(s){var len=(c[s.k]/n)*C;if(len>0){circ+='<circle cx="60" cy="60" r="48" fill="none" stroke="'+s.c+'" stroke-width="14" stroke-dasharray="'+len+" "+C+'" stroke-dashoffset="-'+off+'" stroke-linecap="round"/>';off+=len}});
-var leg="";segs.forEach(function(s){var p=Math.round(c[s.k]/n*100);leg+='<div class="li"><div class="li-l"><div class="li-d" style="background:'+s.c+'"></div>'+s.l+'</div><div class="li-v">'+c[s.k]+" ("+p+"%)</div></div>"});
-document.getElementById("dW").innerHTML='<svg class="dn-s" viewBox="0 0 120 120"><circle cx="60" cy="60" r="48" fill="none" stroke="#1e2330" stroke-width="14"/>'+circ+'</svg><div class="dn-l">'+leg+"</div>"}
+var leg="";segs.forEach(function(s){var p=Math.round(c[s.k]/n*100);leg+='<div class="li"><div class="ll"><div class="ld" style="background:'+s.c+'"></div>'+s.l+'</div><div class="lv">'+c[s.k]+" ("+p+"%)</div></div>"});
+document.getElementById("dW").innerHTML='<svg class="ds" viewBox="0 0 120 120"><circle cx="60" cy="60" r="48" fill="none" stroke="#1e2330" stroke-width="14"/>'+circ+'</svg><div class="dl">'+leg+"</div>"}
 
 function rEmp(items){var em={};items.forEach(function(i){if(!i.employee)return;if(!em[i.employee])em[i.employee]={g:0,p:0,r:i.role};em[i.employee].g++;em[i.employee].p+=i.progress});
-var ks=Object.keys(em);document.getElementById("eB").textContent=ks.length+" people";
-var g=document.getElementById("eG");g.innerHTML="";
+var ks=Object.keys(em);document.getElementById("eB").textContent=ks.length+" people";var g=document.getElementById("eG");g.innerHTML="";
 ks.sort(function(a,b){return(em[b].p/em[b].g)-(em[a].p/em[a].g)}).forEach(function(n){
-var d=em[n],avg=Math.round(d.p/d.g),c=av(n);var card=document.createElement("div");card.className="emp-c";
-card.innerHTML='<div class="emp-a" style="background:'+c+'">'+ini(n)+'</div><div class="emp-i"><div class="emp-n">'+n+'</div><div class="emp-r">'+(d.r||"")+" \u2022 "+d.g+" goal"+(d.g>1?"s":"")+'</div></div><div class="emp-v" style="color:'+bcn(avg)+'">'+avg+"%</div>";g.appendChild(card)})}
+var d=em[n],avg=Math.round(d.p/d.g),c=av(n);var card=document.createElement("div");card.className="ec";
+card.innerHTML='<div class="ea" style="background:'+c+'">'+ini(n)+'</div><div class="ei"><div class="en">'+n+'</div><div class="er">'+(d.r||"")+" \u2022 "+d.g+" goal"+(d.g>1?"s":"")+'</div></div><div class="ev" style="color:'+bcn(avg)+'">'+avg+"%</div>";
+card.onclick=(function(name){return function(){sw(name)}})(n);g.appendChild(card)})}
 
-function rTable(items){tI=items;
-var cols=[{k:"employee",l:"Employee"},{k:"role",l:"Role"},{k:"goal",l:"Goal"},{k:"okr",l:"OKR"},{k:"kpi",l:"KPI"},{k:"status",l:"Status"},{k:"progress",l:"Progress"},{k:"current",l:"Current"},{k:"target",l:"Target"},{k:"dueDate",l:"Due"},{k:"notes",l:"Notes"}];
+var tI=[];function rTable(items){tI=items;
+var isAll=curEmp==="ALL";
+var cols=isAll?
+[{k:"employee",l:"Employee"},{k:"role",l:"Role"},{k:"goal",l:"Goal"},{k:"okr",l:"OKR"},{k:"kpi",l:"KPI"},{k:"status",l:"Status"},{k:"progress",l:"Progress"},{k:"current",l:"Current"},{k:"target",l:"Target"},{k:"dueDate",l:"Due"},{k:"notes",l:"Notes"}]:
+[{k:"goal",l:"Goal"},{k:"okr",l:"OKR"},{k:"kpi",l:"KPI"},{k:"status",l:"Status"},{k:"progress",l:"Progress"},{k:"current",l:"Current"},{k:"target",l:"Target"},{k:"dueDate",l:"Due"},{k:"notes",l:"Notes"}];
 document.getElementById("tB").textContent=items.length+" items";var h=document.getElementById("tH");h.innerHTML="";
-cols.forEach(function(c){var th=document.createElement("th");th.textContent=c.l;th.onclick=(function(k){return function(){sT(k)}})(c.k);h.appendChild(th)});dTR(items)}
+cols.forEach(function(c){var th=document.createElement("th");th.textContent=c.l;th.onclick=(function(k){return function(){sT(k,cols)}})(c.k);h.appendChild(th)});
+dTR(items,cols)}
 
-function dTR(items){var b=document.getElementById("tBo");b.innerHTML="";
+function dTR(items,cols){var b=document.getElementById("tBo");b.innerHTML="";
 items.forEach(function(it){var sk=ns(it.status);var tr=document.createElement("tr");tr.style.cursor="pointer";
-tr.onclick=(function(it){return function(){sD2(it)}})(it);
-tr.innerHTML='<td><strong>'+(it.employee||"\u2014")+'</strong></td><td style="color:#7c8298">'+(it.role||"\u2014")+'</td><td><strong>'+(it.goal||"\u2014")+'</strong></td><td style="color:#7c8298">'+(it.okr||"\u2014")+'</td><td style="color:#7c8298">'+(it.kpi||"\u2014")+'</td><td><span class="pill '+sk+'">'+sl(sk)+'</span></td><td><span class="mb"><span class="mf" style="width:'+Math.min(it.progress,100)+'%;background:'+bcn(it.progress)+'"></span></span><span style="font-family:DM Mono,monospace;font-size:10px;color:#7c8298">'+it.progress+'%</span></td><td style="font-family:DM Mono,monospace;font-size:10px">'+(it.current||"\u2014")+'</td><td style="font-family:DM Mono,monospace;font-size:10px">'+(it.target||"\u2014")+'</td><td style="font-family:DM Mono,monospace;font-size:10px;color:#7c8298">'+fd(it.dueDate)+'</td><td class="long">'+(it.notes||"\u2014")+"</td>";b.appendChild(tr)})}
+tr.onclick=(function(it){return function(){modal(it)}})(it);
+var cells="";cols.forEach(function(c){
+if(c.k==="employee")cells+='<td><strong>'+(it.employee||"\u2014")+'</strong></td>';
+else if(c.k==="role")cells+='<td style="color:#7c8298">'+(it.role||"\u2014")+'</td>';
+else if(c.k==="goal")cells+='<td><strong>'+(it.goal||"\u2014")+'</strong></td>';
+else if(c.k==="status")cells+='<td><span class="pl '+sk+'">'+sl(sk)+'</span></td>';
+else if(c.k==="progress")cells+='<td><span class="mb"><span class="mf" style="width:'+Math.min(it.progress,100)+'%;background:'+bcn(it.progress)+'"></span></span><span style="font-family:DM Mono,monospace;font-size:10px;color:#7c8298">'+it.progress+'%</span></td>';
+else if(c.k==="notes")cells+='<td class="lg">'+(it.notes||"\u2014")+'</td>';
+else if(c.k==="dueDate")cells+='<td style="font-family:DM Mono,monospace;font-size:10px;color:#7c8298">'+fd(it.dueDate)+'</td>';
+else cells+='<td style="font-family:DM Mono,monospace;font-size:10px;color:#7c8298">'+(it[c.k]||"\u2014")+'</td>'});
+tr.innerHTML=cells;b.appendChild(tr)})}
 
-function sT(key){document.querySelectorAll("#tH th").forEach(function(th){th.classList.remove("sa","sd")});
+var sC=null,sD="asc";
+function sT(key,cols){document.querySelectorAll("#tH th").forEach(function(th){th.classList.remove("sa","sd")});
 if(sC===key)sD=sD==="asc"?"desc":"asc";else{sC=key;sD="asc"}
 var sorted=tI.slice().sort(function(a,b){var va=a[key]||"",vb=b[key]||"";if(key==="progress"){va=a.progress;vb=b.progress}if(typeof va==="number")return sD==="asc"?va-vb:vb-va;return sD==="asc"?String(va).localeCompare(String(vb)):String(vb).localeCompare(String(va))});
 var ks=["employee","role","goal","okr","kpi","status","progress","current","target","dueDate","notes"];
-var ths=document.querySelectorAll("#tH th");var idx=ks.indexOf(key);if(ths[idx])ths[idx].classList.add(sD==="asc"?"sa":"sd");dTR(sorted)}
+var ths=document.querySelectorAll("#tH th");var idx=ks.indexOf(key);if(ths[idx])ths[idx].classList.add(sD==="asc"?"sa":"sd");dTR(sorted,cols)}
 
-function sD2(item){var sk=ns(item.status),c=bcn(item.progress);
-document.getElementById("mC").innerHTML='<h3>'+(item.goal||"Untitled")+'</h3><div class="mbar"><div class="mbar-f" style="width:'+Math.min(item.progress,100)+'%;background:'+c+'"></div></div><div style="display:flex;justify-content:space-between;margin-top:5px;margin-bottom:14px"><span style="font-size:10px;color:#7c8298">'+item.progress+'% complete</span><span class="pill '+sk+'" style="font-size:9px">'+sl(sk)+'</span></div><div class="mg"><div class="mf2"><label>Employee</label><div class="vl">'+(item.employee||"\u2014")+'</div></div><div class="mf2"><label>Role</label><div class="vl">'+(item.role||"\u2014")+'</div></div><div class="mf2 fl"><label>OKR Objective</label><div class="vl">'+(item.okr||"\u2014")+'</div></div><div class="mf2 fl"><label>KPI Deliverable</label><div class="vl">'+(item.kpi||"\u2014")+'</div></div><div class="mf2"><label>Current Value</label><div class="vl mo">'+(item.current||"\u2014")+'</div></div><div class="mf2"><label>Target Value</label><div class="vl mo">'+(item.target||"\u2014")+'</div></div><div class="mf2"><label>Target Date</label><div class="vl mo">'+fd(item.dueDate)+'</div></div><div class="mf2"><label>Progress</label><div class="vl mo">'+item.progress+'%</div></div><div class="mf2 fl"><label>Notes / Obstacles</label><div class="vl">'+(item.notes||"No notes.")+'</div></div></div>';
+function modal(item){var sk=ns(item.status),c=bcn(item.progress);
+document.getElementById("mC").innerHTML='<h3>'+(item.goal||"Untitled")+'</h3><div class="mbr"><div class="mbf" style="width:'+Math.min(item.progress,100)+'%;background:'+c+'"></div></div><div style="display:flex;justify-content:space-between;margin-top:5px;margin-bottom:14px"><span style="font-size:10px;color:#7c8298">'+item.progress+'% complete</span><span class="pl '+sk+'" style="font-size:9px">'+sl(sk)+'</span></div><div class="mg"><div class="mf"><label>Employee</label><div class="vl">'+(item.employee||"\u2014")+'</div></div><div class="mf"><label>Role</label><div class="vl">'+(item.role||"\u2014")+'</div></div><div class="mf fl"><label>OKR Objective</label><div class="vl">'+(item.okr||"\u2014")+'</div></div><div class="mf fl"><label>KPI Deliverable</label><div class="vl">'+(item.kpi||"\u2014")+'</div></div><div class="mf"><label>Current Value</label><div class="vl mo">'+(item.current||"\u2014")+'</div></div><div class="mf"><label>Target Value</label><div class="vl mo">'+(item.target||"\u2014")+'</div></div><div class="mf"><label>Target Date</label><div class="vl mo">'+fd(item.dueDate)+'</div></div><div class="mf"><label>Progress</label><div class="vl mo">'+item.progress+'%</div></div><div class="mf fl"><label>Notes / Obstacles</label><div class="vl">'+(item.notes||"No notes.")+'</div></div></div>';
 document.getElementById("mBg").classList.add("show")}
 document.addEventListener("keydown",function(e){if(e.key==="Escape")document.getElementById("mBg").classList.remove("show")});
 
 function rTri(items){var bk={"90-100%":0,"70-89%":0,"50-69%":0,"Below 50%":0};
 var bkC={"90-100%":"#34d399","70-89%":"#4f8cff","50-69%":"#fbbf24","Below 50%":"#f87171"};
 items.forEach(function(i){if(i.progress>=90)bk["90-100%"]++;else if(i.progress>=70)bk["70-89%"]++;else if(i.progress>=50)bk["50-69%"]++;else bk["Below 50%"]++});
-var n=items.length||1,pH="";Object.keys(bk).forEach(function(l){var v=bk[l],p=Math.round(v/n*100);pH+='<div class="br-r"><div class="br-t"><span class="br-l">'+l+'</span><span class="br-r2">'+v+' goals</span></div><div class="br-bg"><div class="br-f" style="width:'+p+'%;background:'+bkC[l]+'"></div></div></div>'});
+var n=items.length||1,pH="";Object.keys(bk).forEach(function(l){var v=bk[l],p=Math.round(v/n*100);pH+='<div class="br"><div class="bt"><span class="bl">'+l+'</span><span class="br2">'+v+' goals</span></div><div class="bg"><div class="bf" style="width:'+p+'%;background:'+bkC[l]+'"></div></div></div>'});
 document.getElementById("pD").innerHTML=pH;
-
 var okrs={};items.forEach(function(i){var o=i.okr||"No OKR";if(!okrs[o])okrs[o]={c:0,p:0};okrs[o].c++;okrs[o].p+=i.progress});
-var oI=["&#127919;","&#128161;","&#128640;","&#128170;","&#127775;"];
-var oB=["rgba(79,140,255,.1)","rgba(52,211,153,.1)","rgba(251,191,36,.1)","rgba(167,139,250,.1)","rgba(34,211,238,.1)"];
-var oC=["#4f8cff","#34d399","#fbbf24","#a78bfa","#22d3ee"];
+var oI=["&#127919;","&#128161;","&#128640;","&#128170;","&#127775;"],oB=["rgba(79,140,255,.1)","rgba(52,211,153,.1)","rgba(251,191,36,.1)","rgba(167,139,250,.1)","rgba(34,211,238,.1)"],oC=["#4f8cff","#34d399","#fbbf24","#a78bfa","#22d3ee"];
 var ok=Object.keys(okrs).sort(function(a,b){return(okrs[b].p/okrs[b].c)-(okrs[a].p/okrs[a].c)}).slice(0,5);
-var oH="";ok.forEach(function(o,i){var d=okrs[o],avg=Math.round(d.p/d.c);oH+='<div class="cr"><div class="cr-l"><div class="cr-i" style="background:'+oB[i%5]+';color:'+oC[i%5]+'">'+oI[i%5]+'</div><div><div class="cr-n" title="'+o+'">'+o+'</div><div class="cr-s">'+d.c+" KPI"+(d.c>1?"s":"")+'</div></div></div><div class="cr-v" style="color:'+oC[i%5]+'">'+avg+"%</div></div>"});
+var oH="";ok.forEach(function(o,i){var d=okrs[o],avg=Math.round(d.p/d.c);oH+='<div class="cr"><div class="cl"><div class="ci2" style="background:'+oB[i%5]+';color:'+oC[i%5]+'">'+oI[i%5]+'</div><div><div class="cn" title="'+o+'">'+o+'</div><div class="cs">'+d.c+" KPI"+(d.c>1?"s":"")+'</div></div></div><div class="cv" style="color:'+oC[i%5]+'">'+avg+"%</div></div>"});
 document.getElementById("oV").innerHTML=oH||'<p style="color:#4a5068;font-size:11px">No OKRs</p>';
-
 var now=new Date();var up=items.filter(function(i){return i.dueDate&&new Date(i.dueDate)>now}).sort(function(a,b){return new Date(a.dueDate)-new Date(b.dueDate)}).slice(0,5);
 var dH="";up.forEach(function(it){var days=Math.ceil((new Date(it.dueDate)-now)/(1e3*60*60*24));
 var urg=days<=7?"#f87171":days<=30?"#fbbf24":"#7c8298";var bg=days<=7?"rgba(248,113,113,.1)":days<=30?"rgba(251,191,36,.1)":"#1e2330";
-dH+='<div class="fd"><div class="fd-i" style="background:'+bg+';color:'+urg+'">&#128197;</div><div><div class="fd-t"><b>'+(it.goal||"Goal")+'</b></div><div class="fd-tm">'+(it.employee||"\u2014")+" \u2022 "+fd(it.dueDate)+' \u2022 <span style="color:'+urg+'">'+days+"d left</span></div></div></div>"});
+dH+='<div class="fd"><div class="fi" style="background:'+bg+';color:'+urg+'">&#128197;</div><div><div class="ft"><b>'+(it.goal||"Goal")+'</b></div><div class="fm">'+(it.employee||"\u2014")+" \u2022 "+fd(it.dueDate)+' \u2022 <span style="color:'+urg+'">'+days+"d left</span></div></div></div>"});
 document.getElementById("dl").innerHTML=dH||'<p style="color:#4a5068;font-size:11px">No upcoming deadlines</p>'}
 </script>
 </body>
